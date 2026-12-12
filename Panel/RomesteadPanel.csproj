@@ -1,0 +1,73 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>RomesteadPanel</AssemblyName>
+    <RootNamespace>RomesteadPanel</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <EnablePreviewFeatures>true</EnablePreviewFeatures>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <!-- 作为 startup hook 注入，不能是 exe -->
+    <OutputType>Library</OutputType>
+    <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+    <!-- 游戏目录里的依赖用引用方式，不复制 -->
+    <Private>false</Private>
+    <NoWarn>CS8632;MSB3277;NU1701;CA2252</NoWarn>
+    <!-- 中文字体 atlas 需要 fixed 指针 -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GameDir Condition="'$(GameDir)' == ''">E:\SteamLibrary\steamapps\common\romestead</GameDir>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(PublicMod)' == 'true'">
+    <DefineConstants>$(DefineConstants);ROMESTEAD_PUBLIC_MOD</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(PublicMod)' == 'true'">
+    <Compile Remove="Horse*.cs;SelfShot.cs" />
+  </ItemGroup>
+
+  <!-- 游戏自带程序集：只编译期引用，运行时由游戏进程提供 -->
+  <ItemGroup>
+    <None Update="load-panel.lua" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Assets\companion-badge.png" LogicalName="RomesteadPanel.CompanionBadge.png" />
+    <Compile Include="..\SharedBehavior\CompanionBag.cs" Link="CompanionBag.cs" />
+    <Compile Include="..\SharedBehavior\CompanionControl.cs" Link="CompanionControl.cs" />
+    <Compile Include="..\SharedBehavior\LongSpear*.cs" Link="%(Filename)%(Extension)" Condition="'$(PublicMod)' != 'true'" />
+    <Compile Include="..\SharedBehavior\CompanionWork.cs" Link="CompanionWork.cs" />
+    <Compile Include="..\SharedBehavior\CompanionProfile.cs" Link="CompanionProfile.cs" />
+    <Compile Include="..\SharedBehavior\PanelTaskMessages.cs" Link="PanelTaskMessages.cs" />
+    <Compile Include="..\SharedBehavior\GuardProcess.cs" Link="GuardProcess.cs" />
+    <Compile Include="..\SharedBehavior\GameThreadStartup.cs" Link="GameThreadStartup.cs" />
+    <Compile Include="..\Guard\GuardNavigation.cs" Link="GuardNavigation.cs" />
+    <Compile Include="..\Guard\GuardPortals.cs" Link="GuardPortals.cs" />
+    <Reference Include="Romestead">
+      <HintPath>$(GameDir)\Romestead.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="CandideCreator.Shared">
+      <HintPath>$(GameDir)\CandideCreator.Shared.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="CandideServer">
+      <HintPath>$(GameDir)\CandideServer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Shared">
+      <HintPath>$(GameDir)\Shared.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ImGui.NET">
+      <HintPath>$(GameDir)\ImGui.NET.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MonoGame.Framework">
+      <HintPath>$(GameDir)\MonoGame.Framework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="FontStashSharp.MonoGame;FontStashSharp.Base">
+      <HintPath>$(GameDir)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

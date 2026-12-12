@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>RomesteadBot</AssemblyName>
+    <RootNamespace>RomesteadBot</RootNamespace>
+    <NoWarn>CS0618;CS8632;NU1701;MSB3277;CA1416;CA2252;CA2014;SYSLIB0050</NoWarn>
+    <EnablePreviewFeatures>true</EnablePreviewFeatures>
+    <NoWarn>$(NoWarn);CA2252</NoWarn>
+    <RestoreSources>https://api.nuget.org/v3/index.json</RestoreSources>
+    <GameDir Condition="'$(GameDir)' == ''">E:\SteamLibrary\steamapps\common\romestead</GameDir>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(PublicMod)' == 'true'">
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>RomesteadTaskWorker</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <DefineConstants>$(DefineConstants);ROMESTEAD_PUBLIC_MOD</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(PublicMod)' == 'true'">
+    <Compile Remove="Program.cs;CompanionAgent.cs;NativeGuardSession.cs;ModelDecisionClient.cs;HarvestAgent.cs;AdventureAgent.cs;AdventureContinuation.cs;AdventureEvidence.cs;AdventureReport.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\SharedBehavior\LongSpearRegistry.cs" Link="LongSpearRegistry.cs" Condition="'$(PublicMod)' != 'true'" />
+    <Compile Include="..\SharedBehavior\CompanionControl.cs" Link="CompanionControl.cs" />
+    <Compile Include="..\SharedBehavior\CompanionWork.cs" Link="CompanionWork.cs" />
+    <Compile Include="..\SharedBehavior\CompanionProfile.cs" Link="CompanionProfile.cs" />
+    <Compile Include="..\SharedBehavior\PanelTaskMessages.cs" Link="PanelTaskMessages.cs" />
+    <Compile Include="..\SharedBehavior\GuardProcess.cs" Link="GuardProcess.cs" />
+    <ProjectReference Include="..\Guard\RomesteadGuard.csproj" ReferenceOutputAssembly="false" Condition="'$(PublicMod)' != 'true'"
+                      SkipGetTargetFrameworkProperties="true" OutputItemType="Content" CopyToOutputDirectory="PreserveNewest" />
+    <Reference Include="CandideCreator.Shared">
+      <HintPath>$(GameDir)\CandideCreator.Shared.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Shared">
+      <HintPath>$(GameDir)\Shared.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="CandideServer">
+      <HintPath>$(GameDir)\CandideServer.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="LiteNetLib">
+      <HintPath>$(GameDir)\LiteNetLib.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="MonoGame.Framework">
+      <HintPath>$(GameDir)\MonoGame.Framework.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

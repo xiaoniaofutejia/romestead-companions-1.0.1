@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>RomesteadGuard</AssemblyName>
+    <EnablePreviewFeatures>true</EnablePreviewFeatures>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GameDir Condition="'$(GameDir)' == ''">E:\SteamLibrary\steamapps\common\romestead</GameDir>
+    <NoWarn>$(NoWarn);MSB3277;CA2252</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PublicMod)' == 'true'">
+    <DefineConstants>$(DefineConstants);ROMESTEAD_PUBLIC_MOD</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\SharedBehavior\CompanionBag.cs" Link="CompanionBag.cs" />
+    <Compile Include="..\SharedBehavior\CompanionControl.cs" Link="CompanionControl.cs" />
+    <Compile Include="..\SharedBehavior\LongSpear*.cs" Link="%(Filename)%(Extension)" Condition="'$(PublicMod)' != 'true'" />
+    <Compile Include="..\SharedBehavior\CompanionWork.cs" Link="CompanionWork.cs" />
+    <Compile Include="NativeWorkService.cs;NativeBuildWork.cs;NativeGatherWork.cs" />
+    <Compile Include="..\SharedBehavior\CompanionProfile.cs" Link="CompanionProfile.cs" />
+    <Compile Include="GuardPortals.cs;GuardNavigation.cs;NativeCombatInput.cs;NativeGuardBootstrap.cs;CombatGuard.cs;LootCollection.cs;CloseFormation.cs;DungeonFollow.cs;CompanionBagService.cs" />
+    <Reference Include="Romestead;Shared;CandideCreator.Shared;CandideServer;MonoGame.Framework;LiteNetLib;Steamworks.NET">
+      <HintPath>$(GameDir)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
